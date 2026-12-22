@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { api } from "../api.js";
 import Icon from "./Icon.jsx";
+import { normalizeReadingChapter } from "../reading-progress.js";
 export default function Reader({
   book,
   sample,
@@ -23,14 +24,14 @@ export default function Reader({
         setContent(data);
         let local = 0;
         try {
-          local = Number(localStorage.getItem("reading:" + book.id)) || 0;
+          local = localStorage.getItem("reading:" + book.id);
         } catch {}
         setChapter(
           sample
             ? 0
-            : Math.min(
-                Math.max(0, user?.prog[book.id] ?? local),
-                data.chapters.length - 1,
+            : normalizeReadingChapter(
+                user?.prog[book.id] ?? local,
+                data.chapters.length,
               ),
         );
       })
