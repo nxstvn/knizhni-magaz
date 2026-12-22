@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Страница — магазин электронных книг</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Палитра и базовые стили ===== */
+:root{--bg:#f4f2ed;--sf:#fff;--tx:#111;--mu:#66625c;--ac:#c8102e;--on:#fff;--fir:#14432f;--bd:#d6d2ca;--ok:#14432f;--er:#b00020;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101210;--sf:#191c1a;--tx:#f2efe9;--mu:#a5a199;--ac:#ff4d5e;--on:#111;--fir:#1d5a41;--bd:#323733;--ok:#6fd3a1;--er:#ff8a8a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101210;--sf:#191c1a;--tx:#f2efe9;--mu:#a5a199;--ac:#ff4d5e;--on:#111;--fir:#1d5a41;--bd:#323733;--ok:#6fd3a1;--er:#ff8a8a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+h1,h2,h3{line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+.lab{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.mu{color:var(--mu);font-size:13px}
+
+/* ===== Шапка ===== */
+.ny{background:var(--fir);color:#fff}
+.ny .w{display:flex;justify-content:space-between;gap:12px;padding-top:7px;padding-bottom:7px}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--tx);z-index:5}
+.nav{display:flex;align-items:center;gap:4px 22px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:21px;font-weight:800;letter-spacing:-.03em;background:none;border:0;padding:0;cursor:pointer}
+.logo i{width:14px;height:14px;background:var(--ac);display:block}
+.nb{background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;padding:6px 0;font-weight:500}
+.nb:hover,.nb.on{border-color:var(--ac)}
+.nb sup{color:var(--ac);font-weight:700;margin-left:2px}
+
+/* ===== Кнопки и поля ===== */
+.btn{background:var(--ac);color:var(--on);border:1px solid var(--ac);padding:11px 20px;cursor:pointer;font-weight:700}
+.btn:hover:not(:disabled){background:var(--tx);border-color:var(--tx);color:var(--bg)}
+.btn.g{background:none;color:var(--tx);border-color:var(--tx)}
+.btn.g:hover:not(:disabled){background:var(--tx);color:var(--bg)}
+.btn:disabled{opacity:.4;cursor:default}
+input,select,textarea{background:transparent;border:0;border-bottom:1px solid var(--tx);padding:10px 0;min-width:0}
+select option{background:var(--sf);color:var(--tx)}
+
+/* ===== Главный экран ===== */
+.hero{display:grid;grid-template-columns:2fr 1fr;border-bottom:1px solid var(--tx)}
+.hero>div{padding:48px 0}
+.hero h1{font-size:clamp(34px,6.4vw,76px);margin:14px 0 20px}
+.hero h1 em{font-style:normal;color:var(--ac)}
+.hero p{max-width:470px;margin:0 0 26px;font-size:17px}
+.hero .art{border-left:1px solid var(--tx);display:flex;align-items:center;justify-content:center;padding:24px 0 24px 24px}
+.art svg{width:100%;max-width:260px;height:auto}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--tx)}
+.perks div{padding:18px 18px 20px 0}
+.perks div+div{border-left:1px solid var(--bd);padding-left:18px}
+.perks b{display:block;font-size:17px;margin-top:4px}
+
+/* ===== Каталог ===== */
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:52px 0 4px}
+h2{font-size:clamp(28px,4vw,42px);margin:40px 0 18px}
+.head h2{margin:0}
+.bar{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:14px}
+.search{display:flex;gap:10px;min-width:0}
+.search input{flex:1;width:0}
+.search .btn{display:flex;align-items:center;padding:10px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{background:none;border:1px solid var(--bd);padding:6px 13px;cursor:pointer}
+.chip.on{background:var(--tx);border-color:var(--tx);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:40px 24px}
+.card{cursor:pointer;display:flex;flex-direction:column}
+.cv{position:relative;aspect-ratio:2/3;line-height:0}
+.cv svg{width:100%;height:100%;display:block;box-shadow:0 1px 3px #0002;transition:transform .25s,box-shadow .25s}
+.card:hover .cv svg{transform:translateY(-6px);box-shadow:0 16px 28px #0003}
+.tag{position:absolute;top:-8px;right:-8px;background:var(--ac);color:var(--on);font:700 12px/1 Inter,Arial,sans-serif;padding:7px 9px;z-index:1}
+.card h3{font-size:16px;letter-spacing:-.01em;margin:14px 0 2px;line-height:1.25}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid var(--bd);margin-top:auto;padding-top:8px}
+.card .by{margin-bottom:10px}
+.pr b{font-size:16px}
+.pr s{color:var(--mu);font-size:13px;margin-left:6px}
+.st{color:var(--ac);letter-spacing:1px}
+.bdg{display:inline-block;border:1px solid var(--ok);color:var(--ok);padding:0 6px;font-size:11px;font-weight:700}
+
+/* ===== Корзина, кабинет, оплата ===== */
+.box{background:var(--sf);border-top:2px solid var(--tx);padding:22px;margin-bottom:18px}
+.row{display:flex;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.row:last-child{border:0}
+.row .cv{width:56px;flex:none}
+.sp{flex:1;min-width:150px}
+.tot{display:flex;justify-content:space-between;padding:4px 0}
+.tot.b{font-weight:800;font-size:24px;border-top:1px solid var(--tx);margin-top:10px;padding-top:12px}
+.f{display:grid;gap:14px}
+.f label{display:block}
+.f input,.f textarea,.f select{width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.msg{padding:10px 14px;border-left:3px solid;font-size:14px;margin:8px 0}
+.msg.e{color:var(--er)}.msg.s{color:var(--ok)}
+.tabs{display:flex;gap:22px;margin:28px 0 14px}
+.pg{height:3px;background:var(--bd);margin-top:8px}
+.pg div{height:100%;background:var(--ac)}
+
+/* ===== Модальное окно и читалка ===== */
+.md{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-start;justify-content:center;overflow:auto;z-index:20;padding:32px 12px}
+.mb{background:var(--sf);border-top:6px solid var(--ac);padding:30px;max-width:720px;width:100%;position:relative}
+.x{position:absolute;right:14px;top:8px;background:none;border:0;font-size:28px;cursor:pointer}
+.detail{display:grid;grid-template-columns:220px 1fr;gap:28px}
+.rd{font:var(--fs,18px)/1.8 Georgia,serif;max-height:52vh;overflow:auto;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);margin-top:12px}
+.spin{width:30px;height:30px;border:3px solid var(--bd);border-top-color:var(--ac);border-radius:50%;animation:s 1s linear infinite;margin:18px auto}
+@keyframes s{to{transform:rotate(360deg)}}
+
+/* ===== Подвал и снег ===== */
+footer{margin-top:72px;background:var(--fir);color:#fff;padding:44px 0 28px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr;gap:32px}
+footer h2{margin:6px 0 16px}
+footer input{border-color:#fff;color:#fff;flex:1;width:0}
+footer input::placeholder{color:#fffa}
+footer .btn{background:#fff;border-color:#fff;color:#111}
+footer .msg{color:#fff}
+.link{background:none;border:1px solid #fff8;color:#fff;padding:7px 13px;cursor:pointer}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
+
+@media(max-width:720px){
+ .hero,.perks,footer .cols{grid-template-columns:minmax(0,1fr)}
+ .hero>div{padding:32px 0}
+ .hero .art{border:0;border-top:1px solid var(--bd);padding:24px 0}
+ .art svg{max-width:180px}
+ .perks div+div{border-left:0;border-top:1px solid var(--bd);padding-left:0}
+ .bar,.detail{grid-template-columns:1fr}
+ .detail>.cv{width:180px}
+ .grid{grid-template-columns:1fr 1fr;gap:30px 14px}
+ .nav{gap:2px 16px;padding-top:8px;padding-bottom:6px}
+ .logo{flex-basis:100%}
+ .mb{padding:24px 18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:3s!important}}
+</style>
+</head>
+<body>
+<div class="ny lab"><div class="w"><span id="days"></span><span>Зимний сезон 2026/27</span></div></div>
+<header><div class="w nav">
+ <button class="logo" onclick="go('home')"><i></i>Страница</button>
+ <button class="nb" data-v="home" onclick="go('home')">Каталог</button>
+ <button class="nb" data-v="wish" onclick="go('wish')">Избранное<sup id="nw"></sup></button>
+ <button class="nb" data-v="cart" onclick="go('cart')">Корзина<sup id="nc"></sup></button>
+ <button class="nb" data-v="acc" id="acc" onclick="go('acc')"></button>
+</div></header>
+<main class="w" id="app"></main>
+<footer><div class="w">
+ <div class="cols">
+  <div>
+   <div class="lab">Подписка</div>
+   <h2>Скидка 7% в подарок</h2>
+   <form style="display:flex;gap:12px;max-width:440px" onsubmit="sub();return false" novalidate><input id="nm" type="email" placeholder="Ваш e-mail" aria-label="Ваш e-mail"><button class="btn">Получить</button></form>
+   <div id="nmsg" aria-live="polite"></div>
+  </div>
+  <div style="align-self:end"><button class="link" id="sn" onclick="toggleSnow()"></button></div>
+ </div>
+ <p style="margin:36px 0 0;border-top:1px solid #fff4;padding-top:16px;font-size:13px">Учебный демо-проект. Оплата — имитация: данные карты никуда не отправляются.</p>
+</div></footer>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="mod"></div>
+
+<script>
+/* ===== Данные ===== */
+const G=['Классика','Детектив','Фантастика','Приключения','Романтика'];
+const B=[
+[1,'Преступление и наказание','Ф. Достоевский','Классика',249,0,4.8,812,672,'Психологический роман о студенте Раскольникове и цене «права» на преступление.'],
+[2,'Мастер и Маргарита','М. Булгаков','Классика',299,399,4.9,1540,480,'Москва 1930-х, визит Воланда и история любви, которая сильнее страха.'],
+[3,'Приключения Шерлока Холмса','А. Конан Дойл','Детектив',179,0,4.7,930,352,'Двенадцать дел знаменитого сыщика: логика, наблюдательность и туманный Лондон.'],
+[4,'Машина времени','Г. Уэллс','Фантастика',129,0,4.5,402,160,'Изобретатель отправляется в далёкое будущее и находит там неожиданное.'],
+[5,'Гордость и предубеждение','Дж. Остин','Романтика',199,249,4.8,1120,416,'Элизабет Беннет и мистер Дарси: остроумная история о первых впечатлениях.'],
+[6,'Белый Клык','Дж. Лондон','Приключения',149,0,4.6,510,288,'Судьба волка-полукровки на Аляске во времена золотой лихорадки.'],
+[7,'Двадцать тысяч лье под водой','Ж. Верн','Фантастика',219,0,4.6,670,448,'Капитан Немо и подводный мир «Наутилуса».'],
+[8,'Остров сокровищ','Р. Стивенсон','Приключения',159,0,4.7,780,320,'Карта, пираты и юный Джим Хокинс в поисках клада.'],
+[9,'Алые паруса','А. Грин','Романтика',119,0,4.6,350,192,'Феерия о мечте и вере, которая сбывается.'],
+[10,'Мёртвые души','Н. Гоголь','Классика',189,0,4.5,420,400,'Чичиков скупает «ревизские души» — сатира на целую эпоху.'],
+[11,'Вишнёвый сад','А. Чехов','Классика',99,0,4.4,260,96,'Последняя пьеса Чехова о прощании с усадьбой и прошлым.'],
+[12,'Собака Баскервилей','А. Конан Дойл','Детектив',169,229,4.8,1010,304,'Легенда о призрачном псе и загадка в тумане Дартмура.']
+].map(a=>({id:a[0],t:a[1],a:a[2],g:a[3],p:a[4],o:a[5],r:a[6],n:a[7],pg:a[8],d:a[9]}));
+
+/* ===== Обложки: SVG, каждая по сюжету книги ===== */
+const K='#141414',W='#f6f3ec',R='#c8102e',F_='#14432f',N='#10243f',Y='#e8b21e',BL='#1f5f8b',P='#ecd3cd';
+const rc=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+const ci=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const pa=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
+const ln=(d,c,w=2,e='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${e}/>`;
+/* [фон, цвет текста, строки названия, рисунок в области y=112…300] */
+const COVERS={
+1:[Y,K,['Преступление','и наказание'], // петербургская лестница и комната под крышей
+  pa('M0 300V272H34V244H68V216H102V188H136V160H170V132H200V300Z',K)+rc(30,142,44,58,W)+ln('M52 142V200M30 171H74',K,4)+rc(146,176,8,42,R)+rc(133,188,34,8,R)],
+2:[N,W,['Мастер','и Маргарита'], // луна, чёрный кот и трамвайные рельсы
+  ci(118,186,62,Y)+pa('M96 262C84 232 96 208 110 200L106 170L122 184Q130 181 138 184L154 170L150 200C164 212 168 238 160 262Z',K)+ln('M156 256C188 252 190 218 172 214',K,10)+ci(121,199,3.5,Y)+ci(139,199,3.5,Y)+ln('M0 276H200M0 288H200',R,3)],
+3:[W,K,['Приключения','Шерлока Холмса'], // лупа и отпечаток пальца
+  ln('M128 232L184 292',K,18)+ci(90,192,66,'#fff',`stroke="${K}" stroke-width="10"`)+[10,20,30,40,50].map(r=>ln(`M${90-r*.8} ${206+r*.3}C${90-r} ${192-r*1.25} ${90+r} ${192-r*1.25} ${90+r*.8} ${206+r*.2}`,R,4,'stroke-linecap="round"')).join('')],
+4:[F_,W,['Машина','времени'], // циферблат, уходящий в будущее
+  [88,68,48,28].map((r,i)=>ci(100,206,r,'none',`stroke="${W}" stroke-width="2" stroke-dasharray="${i%2?'2 7':'none'}"`)).join('')+[...Array(12)].map((_,i)=>`<path d="M100 122V134" stroke="${W}" stroke-width="3" transform="rotate(${i*30} 100 206)"/>`).join('')+ln('M100 206V150',Y,6)+ln('M100 206L148 232',Y,6)+ci(100,206,9,R)],
+5:[P,K,['Гордость и','предубеждение'], // письмо мистера Дарси с печатью
+  `<g transform="rotate(-8 100 206)">${rc(30,155,140,100,W)}${ln('M30 155L100 214L170 155M30 255L80 198M170 255L120 198',K,1.5)}${ci(100,214,20,R)}${ci(100,214,13,'none',`stroke="${P}" stroke-width="1.5"`)}</g>`+ln('M24 282Q70 268 108 282T180 276',K,1.5)],
+6:['#dbe6ea',K,['Белый','Клык'], // волк среди снежных гор
+  ci(152,148,24,R)+pa('M0 300V228L52 164L98 232L146 188L200 250V300Z','#8fa9b5')+pa('M52 164L68 188L56 184L46 196L36 184Z',W)+pa('M54 172L82 208L100 200L118 208L146 172L150 232L132 266L100 296L68 266L50 232Z',W,`stroke="${K}" stroke-width="2.5" stroke-linejoin="round"`)+pa('M74 232L91 238L87 245ZM126 232L109 238L113 245ZM90 278H110L100 292Z',K)],
+7:[BL,W,['Двадцать тысяч','лье под водой'], // «Наутилус» и глубина
+  [132,148].map(y=>ln(`M0 ${y}q12.5 -9 25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0`,W,2)).join('')+pa('M16 220Q48 182 118 186Q170 190 188 220Q170 250 118 254Q48 258 16 220Z',K)+pa('M84 188L94 168H124L132 187Z',K)+pa('M22 220L4 194V246Z',K)+[66,100,134].map(x=>ci(x,220,11,Y,`stroke="${W}" stroke-width="3"`)).join('')+ci(178,176,7,'none',`stroke="${W}" stroke-width="2"`)+ci(166,160,4,'none',`stroke="${W}" stroke-width="2"`)+pa('M0 300V280L40 268L78 288L130 270L200 290V300Z',N)],
+8:['#e9dcc0',K,['Остров','сокровищ'], // карта с путём к кладу
+  pa('M26 214C14 170 66 134 112 150C164 140 194 188 170 222C190 262 130 292 98 274C54 290 24 256 26 214Z','#c9b27e',`stroke="${K}" stroke-width="2"`)+ln('M46 252C70 210 92 250 106 214S118 178 136 184',K,3,'stroke-dasharray="7 6"')+ln('M126 170L150 196M150 170L126 196',R,8)+ln('M62 208Q68 184 62 166',K,4)+pa('M62 166Q42 156 34 172Q50 166 62 166Q54 146 36 148Q56 150 62 166Q70 146 90 150Q72 152 62 166Q84 158 92 174Q76 166 62 166Z',F_)],
+9:[W,K,['Алые','паруса'], // корабль под алыми парусами
+  ci(38,142,18,Y)+ln('M104 116V254',K,3)+pa('M108 122C158 152 178 194 184 236H108Z',R)+pa('M99 138C68 164 46 196 34 236H99Z',R)+pa('M24 248H184L160 272H52Z',K)+[270,282,294].map(y=>ln(`M0 ${y}q12.5 -8 25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0`,BL,4)).join('')],
+10:[K,W,['Мёртвые','души'], // ревизская сказка и колесо брички
+  [128,146,164,182,200].map((y,i)=>rc(16,y,[120,92,138,104,126][i],4,'#77736b')+ln(`M10 ${y+2}H${[150,118,170,130,156][i]}`,R,i%2?0:2)).join('')+ci(142,256,62,'none',`stroke="${Y}" stroke-width="9"`)+[0,30,60,90,120,150].map(a=>`<path d="M142 198V314" stroke="${Y}" stroke-width="4" transform="rotate(${a} 142 256)"/>`).join('')+ci(142,256,12,Y)],
+11:[P,K,['Вишнёвый','сад'], // вишни и пень срубленного дерева
+  ln('M64 214Q76 158 116 126M138 208Q134 158 116 126',F_,4)+pa('M116 126Q150 108 174 132Q142 150 116 126Z',F_)+ci(64,234,30,R)+ci(138,230,30,'#8e0c22')+ci(54,224,6,P)+ci(128,220,6,P)+[[170,184],[28,150],[100,262],[184,250]].map(([x,y])=>ci(x,y,5,W)).join('')+rc(0,282,200,18,K)+ln('M36 282V270H76V282',K,6)],
+12:['#1b211d',W,['Собака','Баскервилей'], // болота, луна и светящийся след
+  ci(150,150,30,'#d9d6c8')+pa('M0 300V230Q60 186 122 228T200 214V300Z','#35443a')+pa('M0 300V264Q70 232 130 262T200 256V300Z',K)+`<g fill="#b6f27a">${pa('M70 252C70 228 88 216 96 216S122 228 122 252C122 270 106 260 96 260S70 270 70 252Z','#b6f27a')}<ellipse cx="62" cy="218" rx="10" ry="15" transform="rotate(-28 62 218)"/><ellipse cx="83" cy="196" rx="10" ry="16" transform="rotate(-8 83 196)"/><ellipse cx="111" cy="196" rx="10" ry="16" transform="rotate(8 111 196)"/><ellipse cx="132" cy="218" rx="10" ry="15" transform="rotate(28 132 218)"/></g>`]
+};
+const svg=(b,mini)=>{const [bg,fg,t,art]=COVERS[b.id];
+ const text=mini?'':`<g fill="${fg}" font-family="Inter,'Helvetica Neue',Arial,sans-serif"><text x="14" y="24" font-size="9" font-weight="700" letter-spacing="1.6">${b.a.toUpperCase()}</text><path d="M14 34H186" stroke="${fg}" stroke-width="1"/>${t.map((s,i)=>`<text x="13" y="${62+i*25}" font-weight="800" font-size="${s.length>13?19:s.length>11?21:25}" letter-spacing="-0.6">${s}</text>`).join('')}</g>`;
+ return `<svg viewBox="0 0 200 300" role="img" aria-label="Обложка: ${b.t}">${rc(0,0,200,300,bg)}${art}${text}${rc(0,0,5,300,'#0002')}</svg>`};
+const cover=(b,mini)=>`<div class="cv">${b.o&&!mini?`<span class="tag">−${Math.round(100-b.p/b.o*100)}%</span>`:''}${svg(b,mini)}</div>`;
+
+/* ===== Состояние ===== */
+const PROMO={BOOK10:['−10% на заказ',()=>.1],WELCOME:['−15% на первый заказ',(s,u)=>u&&u.orders.length?0:.15],NEWS7:['−7% за подписку',()=>.07]};
+let db={users:{},me:null},V='home',F={q:'',g:'',s:'pop'},T='lib',cart=[],promo='',usePts=false,paying=false;
+try{db=JSON.parse(localStorage.getItem('shop')||'')||db}catch(e){}
+try{cart=JSON.parse(localStorage.getItem('cart')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('shop',JSON.stringify(db));localStorage.setItem('cart',JSON.stringify(cart))}catch(e){}};
+const $=i=>document.getElementById(i),U=()=>db.me&&db.users[db.me],m=n=>n.toLocaleString('ru-RU')+' ₽',bk=i=>B.find(b=>b.id==i);
+/* экранирование пользовательского ввода (защита от XSS) */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const revs=i=>(db.rev&&db.rev[i])||[];
+const rate=b=>{const r=revs(b.id);return ((b.r*b.n+r.reduce((s,x)=>s+x.s,0))/(b.n+r.length)).toFixed(1)};
+const stars=n=>'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n));
+const plural=(n,a,b,c)=>n+' '+(n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c);
+const owned=i=>U()&&U().lib.includes(i);
+
+/* ===== Отрисовка ===== */
+function go(v){if(paying)return;V=v;render();scrollTo(0,0)}
+function render(){
+ const u=U();$('acc').textContent=u?u.name:'Войти';$('nc').textContent=cart.length||'';$('nw').textContent=(u&&u.wish.length)||'';
+ document.querySelectorAll('header [data-v]').forEach(e=>e.classList.toggle('on',e.dataset.v==V));
+ $('app').innerHTML=({home,cart:cartV,wish,checkout,acc,done})[V]();save()}
+function card(b){return `<article class="card" tabindex="0" onclick="open_(${b.id})" onkeydown="if(event.key=='Enter')open_(${b.id})">${cover(b)}<h3>${b.t}</h3><div class="mu by">${b.a}</div><div class="meta"><span class="pr"><b>${m(b.p)}</b>${b.o?`<s>${m(b.o)}</s>`:''}</span>${owned(b.id)?'<span class="bdg">Куплено</span>':`<span class="mu"><span class="st">★</span> ${rate(b)}</span>`}</div></article>`}
+function recs(){const u=U(),ids=[...(u?u.lib.concat(u.wish):[]),...cart],gs=[...new Set(ids.map(i=>bk(i).g))];
+ const l=B.filter(b=>!ids.includes(b.id)&&(!gs.length||gs.includes(b.g))).sort((a,b)=>b.r-a.r).slice(0,4);
+ return l.length?`<h2 style="margin-top:72px">${gs.length?'Подобрано для вас':'В подарок себе и близким'}</h2><div class="grid">${l.map(card).join('')}</div>`:''}
+function found(){const l=B.filter(b=>(!F.g||b.g==F.g)&&(b.t+b.a).toLowerCase().includes(F.q.trim().toLowerCase()));
+ return l.sort({pop:(a,b)=>b.n-a.n,pa:(a,b)=>a.p-b.p,pd:(a,b)=>b.p-a.p,rt:(a,b)=>rate(b)-rate(a)}[F.s])}
+const gridHTML=l=>l.map(card).join('')||'<p class="mu">Ничего не найдено. Попробуйте другое название или жанр.</p>';
+/* новогодняя ёлка из простых геометрических форм */
+const TREE=`<svg viewBox="0 0 200 250" aria-hidden="true"><path fill="var(--fir)" d="M100 34L142 92H58ZM100 72L158 146H42ZM100 118L176 206H24Z"/><rect x="90" y="206" width="20" height="30" fill="var(--tx)"/><path d="M100 6l5 13h14l-11 8 4 14-12-9-12 9 4-14-11-8h14z" fill="var(--ac)"/><g fill="var(--ac)"><circle cx="86" cy="80" r="7"/><circle cx="124" cy="132" r="9"/><circle cx="62" cy="190" r="10"/></g><g fill="#e8b21e"><circle cx="112" cy="62" r="5"/><circle cx="76" cy="128" r="7"/><circle cx="142" cy="186" r="8"/></g><circle cx="104" cy="174" r="6" fill="#fff"/><path d="M0 236H200" stroke="var(--tx)"/></svg>`;
+function home(){const l=found();
+ return `<section class="hero"><div><div class="lab">Электронные книги · Новый год 2027</div><h1>Зимние вечера —<br>для <em>хороших книг</em></h1><p>Доступ сразу после оплаты: без очередей, доставки и упаковки. Читайте онлайн, пока за окном идёт снег.</p><button class="btn" onclick="$('cat').scrollIntoView({behavior:'smooth'})">Выбрать книгу</button></div><div class="art">${TREE}</div></section>
+ <section class="perks"><div><span class="lab">01 · Бонусы</span><b>5% с каждой покупки</b><span class="mu">1 бонус = 1 ₽</span></div><div><span class="lab">02 · BOOK10</span><b>Скидка 10% на заказ</b><span class="mu">Промокод вводится в корзине</span></div><div><span class="lab">03 · WELCOME</span><b>15% на первый заказ</b><span class="mu">Для новых читателей</span></div></section>
+ <div class="head" id="cat" style="scroll-margin-top:130px"><h2>Каталог</h2><span class="mu" id="cnt">Книг: ${l.length}</span></div>
+ <div class="bar"><form class="search" role="search" onsubmit="F.q=$('sq').value;updateList();return false"><input id="sq" type="search" placeholder="Поиск по названию или автору" aria-label="Поиск" value="${esc(F.q)}" oninput="F.q=this.value;updateList()"><button class="btn" aria-label="Найти" title="Найти"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button></form><select aria-label="Сортировка" onchange="F.s=this.value;updateList()">${[['pop','Сначала популярные'],['rt','По рейтингу'],['pa','Сначала дешевле'],['pd','Сначала дороже']].map(([v,n])=>`<option value="${v}" ${F.s==v?'selected':''}>${n}</option>`).join('')}</select></div>
+ <div class="chips">${['',...G].map(g=>`<button class="chip ${F.g==g?'on':''}" onclick="genre(this,'${g}')">${g||'Все жанры'}</button>`).join('')}</div>
+ <div class="grid" id="gl">${gridHTML(l)}</div>${recs()}`}
+function updateList(){const l=found();$('gl').innerHTML=gridHTML(l);$('cnt').textContent='Книг: '+l.length}
+function genre(el,g){F.g=g;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c==el));updateList()}
+
+/* ===== Карточка книги и отзывы ===== */
+function modal(h){$('mod').innerHTML=h?`<div class="md" onclick="if(event.target==this)modal()"><div class="mb" role="dialog" aria-modal="true"><button class="x" aria-label="Закрыть" onclick="modal()">×</button>${h}</div></div>`:'';document.body.style.overflow=h?'hidden':''}
+addEventListener('keydown',e=>{if(e.key=='Escape')modal()});
+function open_(id){const b=bk(id),u=U(),r=revs(id),w=u&&u.wish.includes(id);
+ modal(`<div class="detail">${cover(b)}<div><div class="lab">${b.g} · ${b.pg} стр.</div><h2 style="margin:10px 0 6px;font-size:30px">${b.t}</h2><div>${b.a}</div><p><span class="st">${stars(rate(b))}</span> ${rate(b)} <span class="mu">· ${plural(b.n+r.length,'оценка','оценки','оценок')}</span></p><p>${b.d}</p><div class="mu">Форматы: EPUB, FB2, PDF</div><p class="pr"><b style="font-size:28px">${m(b.p)}</b>${b.o?`<s>${m(b.o)}</s>`:''}</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">${owned(id)?`<button class="btn" onclick="read(${id})">Читать</button>`:`<button class="btn" onclick="add(${id})" ${cart.includes(id)?'disabled':''}>${cart.includes(id)?'В корзине':'В корзину'}</button><button class="btn g" onclick="read(${id},1)">Фрагмент</button>`}
+ <button class="btn g" onclick="tw(${id})">${w?'♥ В избранном':'♡ В избранное'}</button></div></div></div>
+ <h3 style="margin-top:32px;border-top:1px solid var(--tx);padding-top:18px">Отзывы (${r.length})</h3>${r.map(x=>`<div class="row"><div><b>${esc(x.n)}</b> <span class="st">${stars(x.s)}</span><div>${esc(x.t)}</div></div></div>`).join('')||'<p class="mu">Текстовых отзывов пока нет.</p>'}
+ ${owned(id)?(r.some(x=>x.e==db.me)?'<p class="mu">Вы уже оставили отзыв</p>':`<div class="f"><select id="rs" aria-label="Оценка"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select><textarea id="rt" rows="2" placeholder="Ваш отзыв"></textarea><button class="btn" onclick="review(${id})">Опубликовать</button></div>`):'<p class="mu">Оставить отзыв можно после покупки.</p>'}`)}
+function review(id){const t=$('rt').value.trim();if(!t)return;db.rev=db.rev||{};(db.rev[id]=db.rev[id]||[]).push({e:db.me,n:U().name,s:+$('rs').value,t});save();open_(id);render()}
+function add(id){if(!cart.includes(id)&&!owned(id))cart.push(id);modal();render()}
+function tw(id){const u=U();if(!u)return auth();const i=u.wish.indexOf(id);i<0?u.wish.push(id):u.wish.splice(i,1);save();open_(id);render()}
+function wish(){const u=U();if(!u)return `<h2>Избранное</h2><p>Войдите, чтобы сохранять книги.</p><button class="btn" onclick="auth()">Войти</button>`;
+ return `<h2>Избранное</h2>${u.wish.length?`<div class="grid">${u.wish.map(i=>card(bk(i))).join('')}</div>`:'<p class="mu">Пока пусто. Отмечайте книги ♡ в каталоге.</p>'}`}
+
+/* ===== Корзина и оплата ===== */
+function calc(){const u=U(),s=cart.reduce((a,i)=>a+bk(i).p,0),pc=PROMO[promo],d=pc?Math.round(s*pc[1](s,u)):0,pts=usePts&&u?Math.min(u.pts,Math.floor((s-d)*.3)):0;return {s,d,pts,t:s-d-pts}}
+function cartV(){if(!cart.length)return `<h2>Корзина</h2><p class="mu">Корзина пуста.</p><button class="btn" onclick="go('home')">В каталог</button>`;const c=calc(),u=U();
+ return `<h2>Корзина</h2><div class="box">${cart.map(i=>{const b=bk(i);return `<div class="row">${cover(b,1)}<div class="sp"><b>${b.t}</b><div class="mu">${b.a}</div></div><b>${m(b.p)}</b><button class="nb" onclick="cart=cart.filter(x=>x!=${i});render()">Удалить</button></div>`}).join('')}</div>
+ <div class="box"><form style="display:flex;gap:12px" onsubmit="applyP();return false"><input id="pc" placeholder="Промокод" aria-label="Промокод" value="${esc(promo)}" style="flex:1"><button class="btn g">Применить</button></form><div id="pm" class="mu" aria-live="polite">${promo&&PROMO[promo]?'Применён: '+PROMO[promo][0]:''}</div>
+ ${u&&u.pts?`<p><label><input type="checkbox" ${usePts?'checked':''} onchange="usePts=this.checked;render()"> Списать бонусы (доступно ${u.pts}, до 30% заказа)</label></p>`:''}
+ <div class="tot" style="margin-top:14px"><span>Товары</span><span>${m(c.s)}</span></div>${c.d?`<div class="tot"><span>Скидка</span><span>−${m(c.d)}</span></div>`:''}${c.pts?`<div class="tot"><span>Бонусы</span><span>−${m(c.pts)}</span></div>`:''}<div class="tot b"><span>Итого</span><span>${m(c.t)}</span></div><p class="mu">Будет начислено бонусов: ${Math.floor(c.t*.05)}</p>
+ <button class="btn" onclick="toCheckout()">Оформить заказ</button></div>`}
+function applyP(){const c=$('pc').value.trim().toUpperCase();if(!PROMO[c]){$('pm').innerHTML='<div class="msg e">Промокод не найден</div>';return}if(c=='WELCOME'&&U()&&U().orders.length){$('pm').innerHTML='<div class="msg e">Только для первого заказа</div>';return}promo=c;render()}
+function toCheckout(){if(!U()){auth('checkout');return}go('checkout')}
+function checkout(){const c=calc();if(!cart.length)return cartV();
+ return `<h2>Оплата</h2><form class="box f" style="max-width:500px" onsubmit="pay();return false"><div class="tot b" style="border:0;margin:0;padding:0"><span>К оплате</span><span>${m(c.t)}</span></div>
+ <label><span class="lab">Номер карты</span><input id="cn" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242" oninput="this.value=this.value.replace(/\\D/g,'').replace(/(.{4})/g,'$1 ').trim()"></label><label><span class="lab">Имя на карте</span><input id="ch" placeholder="IVAN IVANOV"></label>
+ <div class="two"><label><span class="lab">Срок (ММ/ГГ)</span><input id="ce" inputmode="numeric" maxlength="5" placeholder="12/30" oninput="this.value=this.value.replace(/\\D/g,'').replace(/^(\\d\\d)(\\d)/,'$1/$2')"></label><label><span class="lab">CVC</span><input id="cc" maxlength="3" inputmode="numeric" placeholder="123"></label></div>
+ <div id="pe" aria-live="polite"></div><button class="btn" id="pb">Оплатить ${m(c.t)}</button><p class="mu">Тест: 4242 4242 4242 4242 — успех, карта на …0002 — отказ банка. Реальные данные не вводите.</p></form>`}
+function luhn(s){let t=0,d=0;for(let i=s.length-1;i>=0;i--){let n=+s[i];if(d)n=n*2>9?n*2-9:n*2;t+=n;d^=1}return t%10==0}
+function pay(){const n=$('cn').value.replace(/\s/g,''),e=$('ce').value,cv=$('cc').value,h=$('ch').value.trim(),er=x=>{$('pe').innerHTML=`<div class="msg e">${x}</div>`};
+ if(!luhn(n)||n.length<13)return er('Неверный номер карты');if(h.length<3)return er('Укажите имя владельца');
+ const mm=e.match(/^(\d\d)\/(\d\d)$/);if(!mm||+mm[1]<1||+mm[1]>12||new Date(2000+ +mm[2],+mm[1])<new Date())return er('Неверный или истёкший срок карты');if(!/^\d{3}$/.test(cv))return er('CVC — 3 цифры');
+ const c=calc();paying=true;$('pb').disabled=true;$('pe').innerHTML='<div class="spin"></div><div class="mu" style="text-align:center">Связь с банком…</div>';
+ setTimeout(()=>{paying=false;if(n.endsWith('0002')){$('pb').disabled=false;return er('Платёж отклонён банком. Проверьте средства или используйте другую карту.')}
+  const u=U(),o={id:'№'+(1000+Object.values(db.users).reduce((a,x)=>a+x.orders.length,0)+1),date:new Date().toLocaleString('ru-RU'),items:[...cart],...c,bonus:Math.floor(c.t*.05),promo};
+  u.orders.unshift(o);u.lib=[...new Set([...u.lib,...cart])];u.pts=u.pts-c.pts+o.bonus;u.wish=u.wish.filter(i=>!cart.includes(i));cart=[];promo='';usePts=false;window.last=o;save();go('done')},1800)}
+function done(){const o=window.last;return `<div class="box" style="margin-top:48px"><div class="lab" style="color:var(--ac)">С наступающим!</div><h2 style="margin:10px 0">Заказ ${o.id} оплачен</h2><p>Книги уже в вашей библиотеке. Начислено бонусов: <b>${o.bonus}</b>.</p><button class="btn" onclick="T='lib';go('acc')">Перейти в библиотеку</button> <button class="btn g" onclick="go('home')">Продолжить покупки</button></div>`}
+
+/* ===== Кабинет ===== */
+function acc(){const u=U();if(!u)return `<h2>Личный кабинет</h2><p>Войдите, чтобы покупать и читать.</p><button class="btn" onclick="auth()">Войти или зарегистрироваться</button>`;
+ const tab=T=='lib'?`<div class="box">${u.lib.length?u.lib.map(i=>{const b=bk(i),p=u.prog[i]||0;return `<div class="row">${cover(b,1)}<div class="sp"><b>${b.t}</b><div class="mu">${b.a}</div><div class="pg"><div style="width:${p/CH*100}%"></div></div><span class="mu">Прочитано ${Math.round(p/CH*100)}%</span></div><button class="btn" onclick="read(${i})">${p?'Продолжить':'Читать'}</button></div>`}).join(''):'<p class="mu">Библиотека пуста.</p>'}</div>`:
+ `<div class="box">${u.orders.length?u.orders.map(o=>`<div class="row"><div class="sp"><b>${o.id}</b> <span class="mu">${o.date}</span><div class="mu">${o.items.map(i=>bk(i).t).join(', ')}</div></div><div><b>${m(o.t)}</b><div class="mu">+${o.bonus} бонусов</div></div></div>`).join(''):'<p class="mu">Заказов пока нет.</p>'}</div>`;
+ return `<h2>Привет, ${esc(u.name)}!</h2><div class="box">Бонусный счёт: <b>${u.pts}</b> (1 бонус = 1 ₽) · Заказов: ${u.orders.length} · <button class="nb" onclick="logout()">Выйти</button></div>
+ <div class="tabs"><button class="nb ${T=='lib'?'on':''}" onclick="T='lib';render()">Моя библиотека</button><button class="nb ${T=='ord'?'on':''}" onclick="T='ord';render()">Заказы</button></div>${tab}`}
+function logout(){db.me=null;cart=[];promo='';usePts=false;go('home')}
+
+/* ===== Читалка ===== */
+const CH=5;
+function read(id,sample){const u=U(),p=sample?0:(u.prog[id]||0);window.RS={id,sample,ch:Math.min(p,CH-1)};rd()}
+function rd(){const {id,sample,ch}=RS,b=bk(id),last=sample?0:CH-1;
+ modal(`<h3 style="margin:0 30px 6px 0">${b.t}</h3><div class="mu">${sample?'Ознакомительный фрагмент':'Глава '+(ch+1)+' из '+CH}</div><div class="rd" id="rb" style="--fs:${window.FS||18}px">${[1,2,3].map(i=>`<p>Это демонстрационный текст главы ${ch+1}, абзац ${i}. В реальном магазине здесь отображается содержимое книги «${b.t}». Размер шрифта можно менять кнопками ниже, а прогресс чтения сохраняется автоматически.</p>`).join('')}</div>
+ <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn g" aria-label="Уменьшить шрифт" onclick="fs(-2)">A−</button><button class="btn g" aria-label="Увеличить шрифт" onclick="fs(2)">A+</button><span class="sp"></span>
+ ${sample?`<button class="btn" onclick="add(${id})">Купить за ${m(b.p)}</button>`:`<button class="btn g" aria-label="Предыдущая глава" ${ch?'':'disabled'} onclick="RS.ch--;sv()">←</button><button class="btn" aria-label="Следующая глава" ${ch<last?'':'disabled'} onclick="RS.ch++;sv()">→</button>`}</div>`)}
+function sv(){const u=U();u.prog[RS.id]=Math.max(u.prog[RS.id]||0,RS.ch==CH-1?CH:RS.ch);save();render();rd()}
+function fs(d){window.FS=Math.min(30,Math.max(13,(window.FS||18)+d));$('rb').style.setProperty('--fs',FS+'px')}
+
+/* ===== Вход и регистрация ===== */
+let mode='in',after='acc';
+function auth(a){after=typeof a=='string'?a:'acc';mode='in';authV()}
+function authV(msg=''){const r=mode=='up';modal(`<h2 style="margin-top:0">${r?'Регистрация':'Вход'}</h2><form class="f" onsubmit="doAuth();return false" novalidate>${r?'<input id="an" placeholder="Имя">':''}<input id="ae" type="email" placeholder="E-mail"><input id="ap" type="password" placeholder="Пароль (от 6 символов)">${msg?`<div class="msg e">${msg}</div>`:''}<button class="btn">${r?'Создать аккаунт':'Войти'}</button><button type="button" class="nb" onclick="mode='${r?'in':'up'}';authV()">${r?'Уже есть аккаунт? Войти':'Нет аккаунта? Регистрация'}</button>${r?'<div class="mu">Бонус за регистрацию: 100 ₽ на счёт</div>':''}</form>`)}
+function doAuth(){const e=$('ae').value.trim().toLowerCase(),p=$('ap').value,r=mode=='up',n=r?$('an').value.trim():'';
+ /* при ошибке сохраняем введённые значения */
+ const fail=t=>{authV(t);$('ae').value=e;if(r)$('an').value=n};
+ if(!/^\S+@\S+\.\S+$/.test(e))return fail('Введите корректный e-mail');if(p.length<6)return fail('Пароль слишком короткий');
+ const pw=btoa(unescape(encodeURIComponent(p))); /* демо: это кодирование, а не шифрование */
+ if(r){if(!n)return fail('Введите имя');if(db.users[e])return fail('Такой e-mail уже зарегистрирован');db.users[e]={name:n,pw,pts:100,lib:[],wish:[],orders:[],prog:{}}}
+ else{const u=db.users[e];if(!u||u.pw!=pw)return fail('Неверный e-mail или пароль')}
+ db.me=e;cart=cart.filter(i=>!owned(i));save();modal();go(after=='checkout'&&cart.length?'checkout':'acc')}
+function sub(){const e=$('nm').value.trim();$('nmsg').innerHTML=/^\S+@\S+\.\S+$/.test(e)?'<div class="msg s">Готово! Ваш промокод: <b>NEWS7</b> (−7%)</div>':'<div class="msg e">Введите корректный e-mail</div>'}
+
+/* ===== Новогоднее настроение: обратный отсчёт и снег ===== */
+(function(){const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const d=Math.round((new Date(now.getFullYear()+1,0,1)-today)/864e5);
+ const w=d%10==1&&d%100!=11?'день':d%10>1&&d%10<5&&(d%100<10||d%100>20)?'дня':'дней';
+ $('days').textContent=now.getMonth()==0&&now.getDate()<15?'С Новым годом!':`До Нового года — ${d} ${w}`})();
+let snowOn=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+try{const s=localStorage.getItem('snow');if(s)snowOn=s=='1'}catch(e){}
+const cv=$('snow'),cx=cv.getContext('2d');
+const flakes=Array.from({length:45},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2,v:.0003+Math.random()*.0007}));
+function size(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',size);size();
+function snow(t){cx.clearRect(0,0,cv.width,cv.height);if(!snowOn)return;cx.fillStyle='rgba(140,170,190,.55)';
+ for(const f of flakes){f.y=(f.y+f.v)%1;cx.beginPath();cx.arc(f.x*cv.width+Math.sin(t/1500+f.r*5)*12,f.y*cv.height,f.r,0,7);cx.fill()}requestAnimationFrame(snow)}
+function label(){$('sn').textContent=snowOn?'❄ Выключить снег':'❄ Включить снег'}
+function toggleSnow(){snowOn=!snowOn;try{localStorage.setItem('snow',snowOn?'1':'0')}catch(e){}label();if(snowOn)requestAnimationFrame(snow);else cx.clearRect(0,0,cv.width,cv.height)}
+label();if(snowOn)requestAnimationFrame(snow);
+cart=cart.filter(i=>bk(i)&&!owned(i));
+render();
+</script>
+</body>
+</html>

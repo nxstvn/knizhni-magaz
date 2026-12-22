@@ -1,0 +1,14 @@
+{
+  "name": "@stranica/backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "version": "1.0.0",
+  "license": "MIT"
+}

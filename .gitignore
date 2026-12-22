@@ -1,0 +1,32 @@
+# Dependencies and generated output
+node_modules/
+frontend/dist/
+exports/
+coverage/
+*.log
+
+# Local configuration and private runtime data
+.env
+.env.*
+!.env.example
+backend/data/*
+!backend/data/.gitkeep
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.db-wal
+*.db-shm
+*.bak
+
+# Source-download cache and editor files
+.source-cache/
+.idea/
+.vscode/
+__pycache__/
+.DS_Store
+Thumbs.db
+*.zip

@@ -1,0 +1,31 @@
+{
+  "name": "stranica",
+  "version": "1.0.0",
+  "description": "React + Node.js bookstore template with SQLite, admin panel and a full-text reader",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w frontend",
+    "check": "npm run build && npm test",
+    "export:template": "node scripts/export-template.mjs",
+    "import:books": "node scripts/import-books.mjs",
+    "admin:create": "node backend/scripts/create-admin.js",
+    "start": "npm run start -w backend",
+    "test": "node --import tsx --test tests/*.test.js tests/*.test.jsx"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "concurrently": "^9.2.1",
+    "jsdom": "^31.3.0",
+    "tsx": "^4.23.16"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
